@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>XirekuSource</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="splash"><svg viewBox="420 847 180 180"><path class="base" d="M435 856H555C578 856 592 870 592 888C592 902 584 914 574 923L541 955C568 955 592 960 592 984V1018H528V965L472 1018H430V988L478 912H435Z"/><path class="run" pathLength="100" d="M435 856H555C578 856 592 870 592 888C592 902 584 914 574 923L541 955C568 955 592 960 592 984V1018H528V965L472 1018H430V988L478 912H435Z"/></svg></div>
+
+<div id="bg"></div>
+<div class="shade"></div>
+<nav class="glass a"><a class="logo" href="#home"><img src="logo.png" alt="">XirekuSource</a><button class="btn p" onclick="openUp()">+ Upload</button></nav>
+<main id="app"></main>
+<footer>© XirekuSource</footer>
+
+<div id="mu" class="modal" onclick="if(event.target===this)this.classList.remove('open')"><div class="box glass"><h3 id="mt">Upload Script</h3>
+<input id="ut" placeholder="Judul script"><div class="two"><input id="ao" placeholder="Pembuat asli"><input id="ua" placeholder="Diupload oleh"></div>
+<input id="ud" placeholder="Deskripsi singkat">
+<div class="two"><input id="ul" placeholder="Bahasa (cth: JavaScript)"><input id="up" placeholder="Platform (cth: Telegram Bot)"></div>
+<input id="uy" placeholder="Jenis (cth: Full Plugins)">
+<label class="btn"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg><span id="cn">Pilih gambar cover</span><input id="ci" type="file" accept="image/*" hidden onchange="$('cn').textContent=this.files[0]?this.files[0].name:'Pilih gambar cover'"></label>
+<div class="acts"><button class="btn on" id="ml" onclick="mode('link')"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Link</button><button class="btn" id="mf" onclick="mode('file')"><svg class="i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Fail</button></div>
+<input id="uu" type="url" placeholder="Tampal link (MediaFire, dll.)">
+<label id="ufl" class="btn" style="display:none"><span id="fn">Pilih fail (maks 700 KB)</span><input id="uf" type="file" hidden onchange="$('fn').textContent=this.files[0]?this.files[0].name:'Pilih fail (maks 700 KB)'"></label>
+<div class="acts"><button class="btn p" id="sv" onclick="save()">Publikasikan</button><button class="btn" onclick="mu.classList.remove('open')">Batal</button></div></div></div>
+<div id="toast" class="toast glass"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="app.js"></script></body></html>
